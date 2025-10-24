@@ -10,3 +10,4 @@ wheels/
 .venv
 .env
 req.txt
+generate_report_enhanced.md
