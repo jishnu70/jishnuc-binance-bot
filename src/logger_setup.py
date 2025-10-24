@@ -12,11 +12,12 @@ class JSONFormatter(logging.Formatter):
         payload = {
             "time": self.formatTime(record, "%d-%m-%YT%H:%M:%S"),
             "level": record.levelname,
+            "module": record.name,
             "message": record.getMessage(),
         }
         if record.exc_info:
             payload["exc_info"] = self.formatException(record.exc_info)
-        return json.dump(payload)
+        return json.dumps(payload)
 
 
 def get_logger(name=__name__):

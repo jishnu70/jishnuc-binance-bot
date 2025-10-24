@@ -14,6 +14,20 @@ def make_client():
     return client
 
 
+def test_connection():
+    """
+    Verifies Binance Futures API connectivity and credentials.
+    Returns account balance if successful.
+    """
+    client = make_client()
+    try:
+        # simple API call to check Futures account info
+        balance = client.futures_account_balance()
+        return {"status": "ok", "balances": balance}
+    except Exception as e:
+        return {"status": "error", "details": str(e)}
+
+
 def get_symbol_info(client: Client, symbol: str):
     info = client.futures_exchange_info()
     for s in info["symbols"]:
